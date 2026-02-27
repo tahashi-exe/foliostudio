@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Folio Studio — Dubai Real Estate Brochure Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-dark: #2d3d2e;
+  --green-mid: #4a6741;
+  --green-sage: #7a9467;
+  --green-light: #c8d9be;
+  --cream: #f5f0e8;
+  --cream-dark: #ede5d4;
+  --gold: #c9a84c;
+  --text-dark: #1a2419;
+  --text-mid: #3d4f3a;
+  --text-light: #7a8c76;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--text-dark); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 24px 60px; display: flex; align-items: center; justify-content: space-between; transition: background 0.4s, padding 0.4s; }
+nav.scrolled { background: rgba(245,240,232,0.96); backdrop-filter: blur(12px); padding: 16px 60px; border-bottom: 1px solid rgba(45,61,46,0.1); }
+.nav-logo { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; color: var(--cream); letter-spacing: 0.05em; text-decoration: none; transition: color 0.3s; }
+nav.scrolled .nav-logo { color: var(--green-dark); }
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-link { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,240,232,0.5); text-decoration: none; transition: color 0.3s; }
+.nav-link:hover { color: rgba(245,240,232,0.9); }
+nav.scrolled .nav-link { color: rgba(45,61,46,0.5); }
+nav.scrolled .nav-link:hover { color: var(--green-dark); }
+.nav-cta { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream); text-decoration: none; border: 1px solid rgba(245,240,232,0.4); padding: 10px 22px; transition: all 0.3s; }
+nav.scrolled .nav-cta { color: var(--green-dark); border-color: rgba(45,61,46,0.3); }
+.nav-cta:hover { background: rgba(255,255,255,0.12); }
+nav.scrolled .nav-cta:hover { background: var(--green-dark); color: var(--cream); }
+
+/* HERO */
+.hero { min-height: 100vh; background: var(--green-dark); display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
+.hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(200,217,190,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(200,217,190,0.05) 1px, transparent 1px); background-size: 80px 80px; pointer-events: none; }
+.hero-left { display: flex; flex-direction: column; justify-content: center; padding: 120px 60px 80px 80px; position: relative; z-index: 2; }
+.hero-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green-sage); margin-bottom: 32px; display: flex; align-items: center; gap: 14px; }
+.hero-eyebrow::before { content: ''; display: block; width: 40px; height: 1px; background: var(--green-sage); }
+.hero-title { font-family: 'Playfair Display', serif; font-size: clamp(44px, 5vw, 76px); font-weight: 400; line-height: 1.06; color: var(--cream); margin-bottom: 20px; }
+.hero-title em { font-style: italic; color: var(--green-light); }
+.hero-sub { font-family: 'Cormorant Garamond', serif; font-size: clamp(17px, 1.8vw, 22px); font-weight: 300; font-style: italic; color: rgba(245,240,232,0.5); line-height: 1.55; max-width: 460px; margin-bottom: 52px; }
+.hero-stats { display: flex; gap: 36px; margin-bottom: 52px; }
+.hero-stat-num { display: block; font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 600; color: var(--green-light); line-height: 1; margin-bottom: 5px; }
+.hero-stat-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light); }
+.hero-vr { width: 1px; height: 48px; background: rgba(200,217,190,0.2); align-self: center; }
+.hero-actions { display: flex; align-items: center; gap: 28px; }
+.btn-primary { background: var(--green-sage); color: var(--cream); text-decoration: none; padding: 15px 34px; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; transition: all 0.3s; display: inline-block; }
+.btn-primary:hover { background: var(--green-light); color: var(--green-dark); }
+.btn-ghost { color: rgba(245,240,232,0.55); text-decoration: none; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; transition: color 0.3s; }
+.btn-ghost:hover { color: var(--cream); }
+.btn-ghost::after { content: '\2193'; font-size: 15px; }
+
+/* Hero mockup */
+.hero-right { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 80px 60px 80px 20px; }
+.mockup-wrap { width: 100%; max-width: 500px; position: relative; }
+.mockup-card { background: var(--green-mid); border-radius: 2px; overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,0.5), 0 0 0 1px rgba(200,217,190,0.1); transform: perspective(1200px) rotateY(-6deg) rotateX(2deg); transition: transform 0.6s ease; }
+.mockup-card:hover { transform: perspective(1200px) rotateY(-2deg) rotateX(1deg); }
+.mockup-head { background: var(--green-dark); padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(200,217,190,0.12); }
+.mockup-head-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: var(--cream); }
+.mockup-badge { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green-sage); border: 1px solid var(--green-sage); padding: 3px 9px; }
+.mockup-body { padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.mockup-prop { background: rgba(245,240,232,0.05); border: 1px solid rgba(200,217,190,0.1); padding: 14px; }
+.mockup-prop-label { font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--green-sage); margin-bottom: 5px; }
+.mockup-prop-name { font-family: 'Playfair Display', serif; font-size: 13px; color: var(--cream); margin-bottom: 4px; }
+.mockup-prop-price { font-size: 11px; font-weight: 500; color: var(--green-light); }
+.mockup-prop-type { font-size: 9px; color: rgba(200,217,190,0.45); margin-top: 2px; }
+.mockup-stats-row { grid-column: 1 / -1; display: flex; gap: 1px; background: rgba(200,217,190,0.1); }
+.mockup-stat { flex: 1; background: var(--green-dark); padding: 11px; text-align: center; }
+.mockup-stat-n { display: block; font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--green-light); line-height: 1; margin-bottom: 3px; }
+.mockup-stat-l { font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); }
+.mockup-foot { background: rgba(0,0,0,0.2); padding: 11px 22px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(200,217,190,0.08); }
+.mockup-foot-text { font-size: 9px; letter-spacing: 0.08em; color: rgba(200,217,190,0.35); }
+.mockup-foot-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-sage); }
+.mockup-float { position: absolute; bottom: 28px; left: -16px; background: var(--gold); color: var(--green-dark); padding: 9px 18px; font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+
+/* SECTION COMMON */
+.section-inner { max-width: 1200px; margin: 0 auto; padding: 0 60px; }
+.section-label { font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green-sage); margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+.section-label::before { content: ''; display: block; width: 32px; height: 1px; background: var(--green-sage); flex-shrink: 0; }
+.section-label.center { justify-content: center; }
+.section-label.center::before { display: none; }
+
+/* WHAT I DO */
+.what-section { padding: 120px 0; background: var(--cream); }
+.what-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.what-left h2 { font-family: 'Playfair Display', serif; font-size: clamp(34px, 3.8vw, 54px); font-weight: 400; line-height: 1.1; color: var(--green-dark); margin-bottom: 28px; }
+.what-left h2 em { font-style: italic; color: var(--green-mid); }
+.what-left p { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 400; line-height: 1.7; color: var(--text-mid); max-width: 440px; }
+.service-item { border-top: 1px solid rgba(45,61,46,0.12); padding: 26px 0; display: grid; grid-template-columns: 26px 1fr; gap: 18px; }
+.service-item:last-child { border-bottom: 1px solid rgba(45,61,46,0.12); }
+.service-num { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-style: italic; color: var(--green-sage); padding-top: 2px; }
+.service-content h3 { font-size: 14px; font-weight: 500; letter-spacing: 0.04em; color: var(--green-dark); margin-bottom: 6px; }
+.service-content p { font-size: 13px; line-height: 1.65; color: var(--text-light); }
+
+/* WORK */
+.work-section { padding: 80px 0 120px; background: var(--green-dark); position: relative; }
+.work-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(200,217,190,0.3), transparent); }
+.work-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 56px; }
+.work-head h2 { font-family: 'Playfair Display', serif; font-size: clamp(34px, 3.8vw, 54px); font-weight: 400; color: var(--cream); line-height: 1.1; }
+.work-head h2 em { font-style: italic; color: var(--green-light); }
+.work-meta { text-align: right; padding-bottom: 6px; }
+.work-meta-client { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green-sage); margin-bottom: 4px; }
+.work-meta-desc { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-style: italic; color: rgba(245,240,232,0.35); }
+
+/* SLIDER */
+.slides-viewport { overflow: hidden; cursor: grab; user-select: none; -webkit-user-select: none; position: relative; }
+.slides-viewport.is-dragging { cursor: grabbing; }
+.slides-track { display: flex; gap: 20px; transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94); will-change: transform; }
+.slides-track.no-anim { transition: none !important; }
+.slide-card { flex: 0 0 calc(33.333% - 14px); min-width: 0; background: var(--green-mid); border: 1px solid rgba(200,217,190,0.1); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+.slide-card:hover { transform: translateY(-4px); box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
+.slide-inner { padding: 22px 20px 18px; }
+.slide-tag { display: block; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--green-sage); margin-bottom: 9px; }
+.slide-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 600; color: var(--cream); margin-bottom: 7px; line-height: 1.2; }
+.slide-desc { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-style: italic; color: rgba(245,240,232,0.45); line-height: 1.5; margin-bottom: 18px; }
+.slide-data { display: flex; gap: 1px; background: rgba(200,217,190,0.08); }
+.slide-data-item { flex: 1; background: rgba(45,61,46,0.6); padding: 9px 6px; text-align: center; }
+.slide-data-n { display: block; font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 600; color: var(--green-light); line-height: 1; margin-bottom: 3px; }
+.slide-data-l { font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(200,217,190,0.4); }
+.slide-foot { display: flex; justify-content: space-between; align-items: center; padding: 11px 20px; background: rgba(0,0,0,0.2); border-top: 1px solid rgba(200,217,190,0.08); }
+.slide-price { font-size: 11px; font-weight: 500; color: var(--gold); letter-spacing: 0.05em; }
+.slide-location { font-size: 10px; color: rgba(200,217,190,0.35); }
+.slide-controls { display: flex; align-items: center; gap: 16px; margin-top: 36px; justify-content: center; }
+.slide-btn { width: 42px; height: 42px; background: transparent; border: 1px solid rgba(200,217,190,0.2); color: rgba(200,217,190,0.55); font-size: 17px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; }
+.slide-btn:hover { background: var(--green-sage); border-color: var(--green-sage); color: var(--cream); }
+.slide-dots { display: flex; gap: 8px; }
+.slide-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(200,217,190,0.2); cursor: pointer; transition: all 0.3s; border: none; padding: 0; }
+.slide-dot.active { background: var(--green-sage); width: 20px; border-radius: 3px; }
+
+/* VALUE */
+.value-section { padding: 120px 0; background: var(--cream-dark); }
+.value-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; background: rgba(45,61,46,0.12); margin-top: 56px; }
+.value-card { background: var(--cream); padding: 44px 34px; position: relative; overflow: hidden; transition: background 0.35s; }
+.value-card::before { content: attr(data-num); position: absolute; top: -12px; right: 16px; font-family: 'Playfair Display', serif; font-size: 96px; font-weight: 700; color: rgba(45,61,46,0.05); line-height: 1; pointer-events: none; transition: color 0.35s; }
+.value-card:hover { background: var(--green-dark); }
+.value-card:hover::before { color: rgba(200,217,190,0.04); }
+.value-icon { font-size: 26px; margin-bottom: 18px; display: block; }
+.value-card h3 { font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 400; color: var(--green-dark); margin-bottom: 11px; transition: color 0.35s; }
+.value-card:hover h3 { color: var(--cream); }
+.value-card p { font-size: 13px; line-height: 1.7; color: var(--text-light); transition: color 0.35s; }
+.value-card:hover p { color: rgba(200,217,190,0.55); }
+
+/* SERVICES */
+.services-section { padding: 120px 0; background: var(--cream); }
+.services-head { text-align: center; margin-bottom: 60px; }
+.services-head h2 { font-family: 'Playfair Display', serif; font-size: clamp(30px, 3.8vw, 50px); font-weight: 400; color: var(--green-dark); margin-top: 14px; line-height: 1.1; }
+.services-head h2 em { font-style: italic; color: var(--green-mid); }
+.services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: rgba(45,61,46,0.1); }
+.srv-card { background: var(--cream-dark); padding: 46px 38px; transition: background 0.35s; }
+.srv-card:hover { background: var(--green-dark); }
+.srv-icon { font-size: 22px; color: var(--green-sage); margin-bottom: 18px; display: block; transition: color 0.35s; }
+.srv-card:hover .srv-icon { color: var(--green-light); }
+.srv-card h3 { font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 400; color: var(--green-dark); margin-bottom: 12px; transition: color 0.35s; }
+.srv-card:hover h3 { color: var(--cream); }
+.srv-card p { font-size: 13px; line-height: 1.75; color: var(--text-mid); margin-bottom: 20px; transition: color 0.35s; }
+.srv-card p em { font-style: italic; color: var(--green-mid); }
+.srv-card:hover p { color: rgba(245,240,232,0.55); }
+.srv-card:hover p em { color: var(--green-light); }
+.srv-tag { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green-sage); border-top: 1px solid rgba(45,61,46,0.12); padding-top: 14px; transition: all 0.35s; }
+.srv-card:hover .srv-tag { border-color: rgba(200,217,190,0.12); color: rgba(200,217,190,0.4); }
+
+/* ABOUT */
+.about-section { padding: 120px 0; background: var(--green-dark); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.about-left h2 { font-family: 'Playfair Display', serif; font-size: clamp(34px, 3.8vw, 54px); font-weight: 400; line-height: 1.1; color: var(--cream); margin-bottom: 26px; }
+.about-left h2 em { font-style: italic; color: var(--green-light); }
+.about-bio { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; line-height: 1.7; color: rgba(245,240,232,0.6); margin-bottom: 16px; }
+.about-bio em { font-style: italic; color: var(--green-light); }
+.about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.about-tag { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-sage); border: 1px solid rgba(122,148,103,0.3); padding: 6px 14px; }
+.about-card { background: rgba(245,240,232,0.04); border: 1px solid rgba(200,217,190,0.12); padding: 34px; }
+.about-card-head { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
+.about-initials { width: 54px; height: 54px; background: var(--green-mid); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 600; color: var(--cream); flex-shrink: 0; }
+.about-name { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 600; color: var(--cream); margin-bottom: 4px; }
+.about-role { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-sage); }
+.about-divider { height: 1px; background: rgba(200,217,190,0.1); margin: 22px 0; }
+.about-specs { display: flex; flex-direction: column; gap: 11px; }
+.about-spec { display: flex; align-items: center; gap: 12px; font-size: 13px; color: rgba(245,240,232,0.5); line-height: 1.4; }
+.about-spec-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green-sage); flex-shrink: 0; }
+.about-contact-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.about-contact-link { font-size: 12px; font-weight: 500; color: var(--green-light); text-decoration: none; letter-spacing: 0.04em; transition: color 0.3s; display: inline-flex; align-items: center; gap: 6px; }
+.about-contact-link:hover { color: var(--cream); }
+
+/* CTA */
+.cta-section { padding: 120px 0; background: var(--green-dark); text-align: center; position: relative; overflow: hidden; }
+.cta-section::before { content: 'EXCLUSIVITY ASSURED'; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-family: 'Playfair Display', serif; font-size: clamp(50px, 9vw, 130px); font-weight: 700; color: rgba(200,217,190,0.03); white-space: nowrap; pointer-events: none; letter-spacing: 0.05em; }
+.cta-section h2 { font-family: 'Playfair Display', serif; font-size: clamp(38px, 4.8vw, 68px); font-weight: 400; color: var(--cream); margin: 18px 0 14px; line-height: 1.1; }
+.cta-section h2 em { font-style: italic; color: var(--green-light); }
+.cta-section > .section-inner > p { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-style: italic; color: rgba(245,240,232,0.4); margin-bottom: 48px; max-width: 480px; margin-left: auto; margin-right: auto; }
+.cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-cta-p { background: var(--green-sage); color: var(--cream); text-decoration: none; padding: 17px 42px; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; transition: all 0.3s; display: inline-block; }
+.btn-cta-p:hover { background: var(--green-light); color: var(--green-dark); }
+.btn-cta-s { background: transparent; color: rgba(245,240,232,0.55); text-decoration: none; padding: 17px 42px; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid rgba(200,217,190,0.2); transition: all 0.3s; display: inline-block; }
+.btn-cta-s:hover { border-color: rgba(200,217,190,0.6); color: var(--cream); }
+.cta-note { margin-top: 36px; font-size: 11px; letter-spacing: 0.08em; color: rgba(200,217,190,0.22); }
+
+/* FOOTER */
+footer { background: #111a12; padding: 38px 0; border-top: 1px solid rgba(200,217,190,0.07); }
+.footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 60px; display: flex; align-items: center; justify-content: space-between; }
+.footer-brand { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 600; color: rgba(245,240,232,0.35); letter-spacing: 0.06em; }
+.footer-tag { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-style: italic; color: rgba(200,217,190,0.22); }
+
+/* REVEAL ANIMATIONS */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease, transform 0.75s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.12s; }
+.d2 { transition-delay: 0.24s; }
+.d3 { transition-delay: 0.36s; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  nav, nav.scrolled { padding: 18px 20px; }
+  .hero-left { padding: 110px 20px 70px; }
+  .section-inner { padding: 0 20px; }
+  .what-grid, .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .value-grid, .services-grid { grid-template-columns: 1fr; }
+  .slide-card { flex: 0 0 85%; }
+  .footer-inner { flex-direction: column; gap: 10px; text-align: center; }
+  .work-head { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .work-meta { text-align: left; }
+  .nav-links .nav-link { display: none; }
+  .hero-stats { flex-wrap: wrap; gap: 20px; }
+  .hero-vr { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Folio Studio</a>
+  <div class="nav-links">
+    <a href="#services" class="nav-link">Services</a>
+    <a href="#about-taha" class="nav-link">About</a>
+    <a href="#contact" class="nav-cta">Get In Touch</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">Dubai Real Estate &middot; Agents &amp; Agencies</div>
+    <h1 class="hero-title">
+      Brochures that<br>
+      <em>win the deal</em><br>
+      before you speak.
+    </h1>
+    <p class="hero-sub">
+      Premium property brochures for Dubai's real estate agents and agencies &mdash; so your clients say yes before the meeting ends.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <span class="hero-stat-num">200+</span>
+        <span class="hero-stat-label">Properties Showcased</span>
+      </div>
+      <div class="hero-vr"></div>
+      <div>
+        <span class="hero-stat-num">4+</span>
+        <span class="hero-stat-label">Years in the Market</span>
+      </div>
+      <div class="hero-vr"></div>
+      <div>
+        <span class="hero-stat-num">100%</span>
+        <span class="hero-stat-label">Custom &amp; Personalised</span>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="#work" class="btn-primary">View Sample Work</a>
+      <a href="#contact" class="btn-ghost">Let&rsquo;s Talk</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="mockup-wrap">
+      <div class="mockup-card">
+        <div class="mockup-head">
+          <span class="mockup-head-title">Top Projects in Dubai</span>
+          <span class="mockup-badge">Your Agency</span>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-prop">
+            <div class="mockup-prop-label">Section 01 &middot; Luxury Villas</div>
+            <div class="mockup-prop-name">Beachfront Villa A</div>
+            <div class="mockup-prop-price">From AED 18.1M</div>
+            <div class="mockup-prop-type">Beach &amp; Coral Collection</div>
+          </div>
+          <div class="mockup-prop">
+            <div class="mockup-prop-label">Section 02 &middot; Apartments</div>
+            <div class="mockup-prop-name">Luxury Residence B</div>
+            <div class="mockup-prop-price">From AED 20M</div>
+            <div class="mockup-prop-type">Palm Jumeirah &middot; Signature</div>
+          </div>
+          <div class="mockup-stats-row">
+            <div class="mockup-stat">
+              <span class="mockup-stat-n">16</span>
+              <span class="mockup-stat-l">Properties</span>
+            </div>
+            <div class="mockup-stat">
+              <span class="mockup-stat-n">3</span>
+              <span class="mockup-stat-l">Sections</span>
+            </div>
+            <div class="mockup-stat">
+              <span class="mockup-stat-n">37</span>
+              <span class="mockup-stat-l">Slides</span>
+            </div>
+          </div>
+        </div>
+        <div class="mockup-foot">
+          <span class="mockup-foot-text"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2851475d5a4649454d68494f4d464b51064b4745">[email&#160;protected]</a> &middot; Your Name &middot; RERA</span>
+          <span class="mockup-foot-dot"></span>
+        </div>
+      </div>
+      <div class="mockup-float">Sample Project &middot; Your Name</div>
+    </div>
+  </div>
+</section>
+
+<section class="what-section" id="about">
+  <div class="section-inner">
+    <div class="what-grid">
+      <div class="what-left reveal">
+        <div class="section-label">What I Do</div>
+        <h2>Your listings,<br><em>elevated.</em></h2>
+        <p>I build custom property brochures for Dubai's independent agents and real estate agencies &mdash; turning listings into polished, data-rich presentations that high-net-worth clients trust immediately. Delivered as a PDF, PowerPoint, or shareable webpage.</p>
+      </div>
+      <div class="what-right">
+        <div class="service-item reveal d1">
+          <span class="service-num">01</span>
+          <div class="service-content">
+            <h3>Property Brochure Decks</h3>
+            <p>Multi-property presentations organised by category. Pricing, payment plans, connectivity, and investment highlights &mdash; all branded to you.</p>
+          </div>
+        </div>
+        <div class="service-item reveal d2">
+          <span class="service-num">02</span>
+          <div class="service-content">
+            <h3>Single-Property Showcases</h3>
+            <p>Deep-dive brochures for a specific listing &mdash; amenities, floor plans, location maps, and developer credentials. Built to close the deal.</p>
+          </div>
+        </div>
+        <div class="service-item reveal d3">
+          <span class="service-num">03</span>
+          <div class="service-content">
+            <h3>Agent &amp; Agency Portfolio Decks</h3>
+            <p>A curated collection of your best listings &mdash; branded to you or your agency, ready to share with UHNW prospects in seconds.</p>
+          </div>
+        </div>
+        <div class="service-item reveal d3">
+          <span class="service-num">04</span>
+          <div class="service-content">
+            <h3>PDF, Presentation or Webpage</h3>
+            <p>Delivered in any format &mdash; a PDF to email, a PowerPoint to present, or a live webpage your clients can browse on any device.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work-section" id="work">
+  <div class="section-inner">
+    <div class="work-head reveal">
+      <div>
+        <div class="section-label" style="color:var(--green-sage)">
+          <span style="display:block;width:32px;height:1px;background:var(--green-sage);flex-shrink:0"></span>
+          Sample Project
+        </div>
+        <h2>Top Projects<br><em>Dubai 2024</em></h2>
+      </div>
+      <div class="work-meta">
+        <div class="work-meta-client">Client &middot; Your Name &mdash; Your Agency</div>
+        <div class="work-meta-desc">RERA Licensed Broker &middot; Dubai</div>
+      </div>
+    </div>
+    <div class="slides-viewport" id="slidesViewport">
+      <div class="slides-track" id="slidesTrack">
+        <div class="slide-card reveal">
+          <div class="slide-inner">
+            <span class="slide-tag">Section 01 &middot; Luxury Villas</span>
+            <div class="slide-name">Island Beachfront Villa</div>
+            <div class="slide-desc">Twice the size of Palm Jumeirah &mdash; 110km of pristine new coastline.</div>
+            <div class="slide-data">
+              <div class="slide-data-item"><span class="slide-data-n">5&ndash;7</span><span class="slide-data-l">Bedrooms</span></div>
+              <div class="slide-data-item"><span class="slide-data-n">19k</span><span class="slide-data-l">sq.ft.</span></div>
+              <div class="slide-data-item"><span class="slide-data-n">80/20</span><span class="slide-data-l">Pay Plan</span></div>
+            </div>
+          </div>
+          <div class="slide-foot"><span class="slide-price">From AED 18.1M</span><span class="slide-location">Nakheel &middot; Q4 2028</span></div>
+        </div>
+        <div class="slide-card reveal d1">
+          <div class="slide-inner">
+            <span class="slide-tag">Section 01 &middot; Luxury Villas</span>
+            <div class="slide-name">Resort Villa Estate</div>
+            <div class="slide-desc">Dubai's first polo-inspired resort community &mdash; ultra-luxury standalone villas.</div>
+            <div class="slide-data">
+              <div class="slide-data-item"><span class="slide-data-n">4&ndash;5</span><span class="slide-data-l">Bedrooms</span></div>
+              <div class="slide-data-item"><span class="slide-data-n">3</span><span class="slide-data-l">Clusters</span></div>
+              <div class="slide-data-item"><span class="slide-data-n">80/20</span><span class="slide-data-l">Pay Plan</span></div>
+            </div>
+          </div>
+          <div class="slide-foot"><span class="slide-price">From AED 5.51M</span><span class="slide-location">Emaar &middot; Q1 2029</span></div>
+        </div>
+        <div class="slide-card reveal d2">
+          <div class="slide-inner">
+            <span class="slide-tag">Section 02 &middot; Luxury Apartments</span>
+            <div class="slide-name">Signature Palm Residence</div>
+            <div class="slide-desc">Award-winning architecture &middot; Branded collection &middot; 250m private beach.</div>
+            <div class="slide-data">
+              <div class="slide-data-item"><span class="slide-data-n">2&ndash;4</span><span class="slide-data-l">Bedrooms</span></div>
+              <div class="slide-data-item"><span class="slide-data-n">43k</span><span class="slide-data-l">sqft</span></div>
+              <div class="slide-data-item"><span class="slide-data-n">60/40</span><span class="slide-data-l">Pay Plan</span></div>
+            </div>
+          </div>
+          <div class="slide-foot"><span class="slide-price">From AED 20M</span><span class="slide-location">Palm Jumeirah &middot; Q1 2028</span></div>
+        </div>
+        <div class="slide-card">
+          <div class="slide-inner">
+            <span class="slide-tag">Section 02 &middot; Luxury Apartments</span>
+            <div class="slide-name">Private Peninsula Residences</div>
+            <div class="slide-desc">Just 29 residences on a private peninsula &mdash; every unit has a private pool.</div>
+            <div class="slide-data">
+              <div class="slide-data-item"><span class="slide-data-n">4&ndash;7</span><span class="slide-data-l">Bedrooms</span></div>
+              <div class="slide-data-item"><span class="slide-data-n">29</span><span class="slide-data-l">Units Only</span></div>
+              <div class="slide-data-item"><span class="slide-data-n">60/40</span><span class="slide-data-l">Pay Plan</span></div>
+            </div>
+          </div>
+          <div class="slide-foot"><span class="slide-price">From AED 45M</span><span class="slide-location">La Mer South &middot; Q1 2029</span></div>
+        </div>
+        <div class="slide-card">
+          <div class="slide-inner">
+            <span class="slide-tag">Section 03 &middot; Affordable Living</span>
+            <div class="slide-name">Expo District Community</div>
+            <div class="slide-desc">Avant-garde design in Dubai's fastest-growing corridor near Expo City.</div>
+            <div class="slide-data">
+              <div class="slide-data-item"><span class="slide-data-n">1&ndash;3</span><span class="slide-data-l">Bedrooms</span></div>
+              <div class="slide-data-item"><span class="slide-data-n">824</span><span class="slide-data-l">Units</span></div>
+              <div class="slide-data-item"><span class="slide-data-n">80/20</span><span class="slide-data-l">Pay Plan</span></div>
+            </div>
+          </div>
+          <div class="slide-foot"><span class="slide-price">From AED 1.6M</span><span class="slide-location">Emaar &middot; March 2030</span></div>
+        </div>
+        <div class="slide-card">
+          <div class="slide-inner">
+            <span class="slide-tag">Section 02 &middot; Luxury Apartments</span>
+            <div class="slide-name">SZR Landmark Residences</div>
+            <div class="slide-desc">First-ever residential in a landmark Sheikh Zayed Road tower. Metro-integrated.</div>
+            <div class="slide-data">
+              <div class="slide-data-item"><span class="slide-data-n">1&ndash;4</span><span class="slide-data-l">Bedrooms</span></div>
+              <div class="slide-data-item"><span class="slide-data-n">0&ndash;5</span><span class="slide-data-l">Min DIFC</span></div>
+              <div class="slide-data-item"><span class="slide-data-n">80/20</span><span class="slide-data-l">Pay Plan</span></div>
+            </div>
+          </div>
+          <div class="slide-foot"><span class="slide-price">From AED 3.51M</span><span class="slide-location">Meraas &middot; Aug 2030</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-controls">
+      <button class="slide-btn" id="btnPrev">&#8592;</button>
+      <div class="slide-dots">
+        <button class="slide-dot active"></button>
+        <button class="slide-dot"></button>
+        <button class="slide-dot"></button>
+      </div>
+      <button class="slide-btn" id="btnNext">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+<section class="value-section" id="value">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center">
+      <div class="section-label center">Why It Works</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(30px,3.8vw,50px);font-weight:400;color:var(--green-dark);max-width:520px;margin:14px auto 0;line-height:1.1">The brochure does the <em style="font-style:italic;color:var(--green-mid)">selling first.</em></h2>
+    </div>
+    <div class="value-grid">
+      <div class="value-card reveal" data-num="01">
+        <span class="value-icon">&#9201;</span>
+        <h3>You Save Hours</h3>
+        <p>No more building decks from scratch for every new client. I handle the entire brochure &mdash; you just send the link and show up ready to close.</p>
+      </div>
+      <div class="value-card reveal d1" data-num="02">
+        <span class="value-icon">&#10022;</span>
+        <h3>You Look Premium</h3>
+        <p>High-net-worth clients judge instantly. A polished, data-rich brochure signals you operate at their level &mdash; before you've said a word.</p>
+      </div>
+      <div class="value-card reveal d2" data-num="03">
+        <span class="value-icon">&#128203;</span>
+        <h3>They Stay Informed</h3>
+        <p>Buyers review properties, pricing, and payment plans at their own pace. They come to you already educated &mdash; every conversation becomes more productive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services-section" id="services">
+  <div class="section-inner">
+    <div class="services-head reveal">
+      <div class="section-label center">What You Get</div>
+      <h2>Everything to make your<br><em>brand unforgettable.</em></h2>
+    </div>
+    <div class="services-grid">
+      <div class="srv-card reveal">
+        <span class="srv-icon">&#9672;</span>
+        <h3>Brand &amp; Personalisation</h3>
+        <p>Your brochure is built around <em>you</em> &mdash; your logo, colours, typography, tone, and contact details. Whether you're an independent agent or a full agency, every deck feels unmistakably yours.</p>
+        <div class="srv-tag">Identity &middot; Branding &middot; Custom Design</div>
+      </div>
+      <div class="srv-card reveal d1">
+        <span class="srv-icon">&#8635;</span>
+        <h3>Revisions Until It's Right</h3>
+        <p>Not happy with the first draft? No problem. Every project includes mockups and revision rounds so you feel confident before anything goes to your clients. You're never locked in.</p>
+        <div class="srv-tag">Mockups &middot; Feedback &middot; Iterations</div>
+      </div>
+      <div class="srv-card reveal d1">
+        <span class="srv-icon">&#9678;</span>
+        <h3>Any Format, Any Platform</h3>
+        <p>Delivered as a PDF, a PowerPoint deck, or a live shareable webpage. One brochure, every format &mdash; ready for WhatsApp, email, or your agency's marketing channels.</p>
+        <div class="srv-tag">PDF &middot; PPTX &middot; Webpage</div>
+      </div>
+      <div class="srv-card reveal d2">
+        <span class="srv-icon">&#10022;</span>
+        <h3>Premium, Affordable Packages</h3>
+        <p>High-end design doesn't mean high-end prices. Folio Studio offers quality-first packages built for real estate professionals at every level &mdash; from solo agents to multi-branch agencies.</p>
+        <div class="srv-tag">Transparent Pricing &middot; No Surprises</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section" id="about-taha">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-left reveal">
+        <div class="section-label" style="color:var(--green-sage)">
+          <span style="display:block;width:32px;height:1px;background:var(--green-sage);flex-shrink:0"></span>
+          Behind Folio Studio
+        </div>
+        <h2>Hi, I'm <em>Taha.</em></h2>
+        <p class="about-bio">I'm a tech and marketing specialist based in Dubai, focused on one thing: helping real estate professionals look their best on paper &mdash; and win deals because of it.</p>
+        <p class="about-bio">I combine data presentation, visual design, and a deep understanding of the Dubai property market to build brochures that don't just look good &mdash; they <em>work</em>.</p>
+        <div class="about-tags">
+          <span class="about-tag">Tech &amp; Marketing</span>
+          <span class="about-tag">Property Brochures</span>
+          <span class="about-tag">Dubai Market</span>
+          <span class="about-tag">UHNW Profiles</span>
+        </div>
+      </div>
+      <div class="about-right reveal d1">
+        <div class="about-card">
+          <div class="about-card-head">
+            <div class="about-initials">TY</div>
+            <div>
+              <div class="about-name">Taha Yunus</div>
+              <div class="about-role">Tech &amp; Marketing Specialist</div>
+            </div>
+          </div>
+          <div class="about-divider"></div>
+          <div class="about-specs">
+            <div class="about-spec"><span class="about-spec-dot"></span><span>Curating high-performance client profiles</span></div>
+            <div class="about-spec"><span class="about-spec-dot"></span><span>Helping agents &amp; agencies secure high-end deals</span></div>
+            <div class="about-spec"><span class="about-spec-dot"></span><span>Turning listings into premium presentations</span></div>
+            <div class="about-spec"><span class="about-spec-dot"></span><span>PDF, PPTX &amp; shareable webpage delivery</span></div>
+          </div>
+          <div class="about-divider"></div>
+          <div class="about-contact-row">
+            <a href="/cdn-cgi/l/email-protection#394d585158090b0901795e54585055175a5654" class="about-contact-link">&#9993; <span class="__cf_email__" data-cfemail="0b7f6a636a3b393b334b6c666a626725686466">[email&#160;protected]</span></a>
+            <a href="https://wa.me/971585997425" target="_blank" rel="noopener" class="about-contact-link">&#128172; WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="section-inner">
+    <div class="section-label center" style="color:var(--green-sage)">Ready to Start</div>
+    <h2>Let's build your<br><em>next brochure.</em></h2>
+    <p>Tell me about your listings and I'll put together something your clients will actually remember.</p>
+    <div class="cta-btns">
+      <a href="/cdn-cgi/l/email-protection#e89c898089d8dad8d0a88f85898184c68b8785" class="btn-cta-p">&#9993; Email Me</a>
+      <a href="https://wa.me/971585997425" target="_blank" rel="noopener" class="btn-cta-s">&#128172; WhatsApp</a>
+    </div>
+    <p class="cta-note">Based in Dubai &middot; Available for agents &amp; agencies across UAE &middot; Quick turnaround</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-brand">Folio Studio</span>
+    <span class="footer-tag">"Structured to impress. Designed to close."</span>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+(function(){
+  // NAV
+  var nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', function(){
+    nav.classList[window.scrollY > 60 ? 'add' : 'remove']('scrolled');
+  });
+
+  // REVEAL
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+
+  // SLIDER
+  var vp = document.getElementById('slidesViewport');
+  var track = document.getElementById('slidesTrack');
+  var dots = document.querySelectorAll('.slide-dot');
+  var cards = track.querySelectorAll('.slide-card');
+  var n = cards.length;
+  var cur = 0, tx = 0, drag = false, sx = 0, stx = 0;
+
+  function cw(){ return cards[0].offsetWidth + 20; }
+  function vis(){ return window.innerWidth < 900 ? 1 : 3; }
+  function max(){ return Math.max(0, n - vis()); }
+
+  function go(i, instant){
+    cur = Math.max(0, Math.min(i, max()));
+    tx = -(cur * cw());
+    if(instant){ track.style.transition='none'; track.style.transform='translateX('+tx+'px)'; track.offsetHeight; track.style.transition=''; }
+    else { track.style.transform='translateX('+tx+'px)'; }
+    var di = Math.min(Math.floor(cur/vis()), dots.length-1);
+    dots.forEach(function(d,i){ d.classList[i===di?'add':'remove']('active'); });
+  }
+
+  document.getElementById('btnPrev').onclick = function(){ go(cur-1); };
+  document.getElementById('btnNext').onclick = function(){ go(cur+1); };
+  dots.forEach(function(d,i){ d.onclick=function(){ go(i*vis()); }; });
+
+  vp.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; stx=tx; track.style.transition='none'; },{passive:true});
+  vp.addEventListener('touchmove',function(e){ track.style.transform='translateX('+(stx+(e.touches[0].clientX-sx))+'px)'; },{passive:true});
+  vp.addEventListener('touchend',function(e){ track.style.transition=''; var d=e.changedTouches[0].clientX-sx; go(d<-50?cur+1:d>50?cur-1:cur); });
+
+  vp.addEventListener('mousedown',function(e){ drag=true; sx=e.clientX; stx=tx; track.style.transition='none'; vp.classList.add('is-dragging'); e.preventDefault(); });
+  document.addEventListener('mo
